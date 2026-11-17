@@ -1,9 +1,6 @@
 services:
   gameyfin:
-    image: 
-grimsi/gameyfin
-:
-2-ubuntu
+    image: grimsi/gameyfin:2-ubuntu
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
