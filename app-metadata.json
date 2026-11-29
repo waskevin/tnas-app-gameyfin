@@ -1,8 +1,8 @@
 {
   "name": "Gameyfin",
   "source": "https://gameyfin.org",
-  "docker_image": "grimsi/gameyfin:2-ubuntu",
-  "version": "2-ubuntu",
+  "docker_image": "ghcr.io/gameyfin/gameyfin:2",
+  "version": "2",
   "repository": "https://github.com/waskevin/tnas-app-gameyfin",
   "architectures": [
     "linux/amd64",
@@ -11,3 +11,4 @@
   "description": "Gameyfin container application prepared for TerraMaster TOS",
   "submission_status": "not_submitted"
 }
+
