@@ -1,13 +1,13 @@
 # Gameyfin for TerraMaster TOS
 
-TOS 应用仓库说明：Gameyfin 的容器化部署与应用中心打包准备。
+Gameyfin  是面向 TerraMaster TOS 的应用说明与部署文档。
 
 ## 应用简介
 
-Gameyfin 是一个可在自有 NAS 上运行的容器应用。
+Gameyfin 是一个自托管游戏库管理器，可扫描游戏目录并提供 Web 界面、元数据、封面和下载管理。
 
 - 上游项目：https://gameyfin.org
-- Docker 镜像：grimsi/gameyfin:2-ubuntu
+- Docker 镜像：ghcr.io/gameyfin/gameyfin:2
 - 项目仓库：https://github.com/waskevin/tnas-app-gameyfin
 
 ## 双架构支持
@@ -22,10 +22,10 @@ Gameyfin 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name gameyfin --restart unless-stopped -e TZ=Asia/Shanghai grimsi/gameyfin:2-ubuntu
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方 Docker 部署使用容器端口 8080，工作目录为 `/opt/gameyfin`；本 TOS 包映射宿主端口 10129，持久化设置、嵌入式 H2 数据库、图片、插件数据、日志和备份，并以只读方式挂载 `./games` 游戏库。生产部署前必须将 `APP_KEY` 替换为随机 Base64 密钥。
 
 ## 配置与数据
 
@@ -39,12 +39,11 @@ docker run -d --name gameyfin --restart unless-stopped -e TZ=Asia/Shanghai grims
 - 版本：固定版本标签，变更时更新说明。
 - 权限：默认不使用 privileged 和 host network。
 - 许可证：以 Gameyfin 上游项目许可证为准。
-- 本仓库仅包含 TerraMaster 应用说明与打包准备文件，不代表已提交 TerraMaster 审核。
 
 ## 相关链接
 
 - 上游：https://gameyfin.org
-- 镜像：https://hub.docker.com/r/grimsi/gameyfin
+- 镜像：https://github.com/gameyfin/gameyfin/pkgs/container/gameyfin
 
 
 ## 仓库文件
