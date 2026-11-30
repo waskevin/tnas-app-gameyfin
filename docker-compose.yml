@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
-      APP_KEY: ${APP_KEY:-MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA=}
+      APP_KEY: ${APP_KEY:?set_a_base64_app_key}
       APP_URL: ${APP_URL:-http://localhost:10129}
     ports:
       - "10129:8080"
