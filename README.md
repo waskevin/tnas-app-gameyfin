@@ -45,7 +45,6 @@ docker compose up -d
 - 上游：https://gameyfin.org
 - 镜像：https://github.com/gameyfin/gameyfin/pkgs/container/gameyfin
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
